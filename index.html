@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kalal.miteditz.ai - SportsVerse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    /* Custom theme variables */
+    :root {
+      --brand-primary: #F59E0B; /* Amber 500 */
+      --brand-secondary: #6B7280; /* Gray 500 */
+      --brand-text: #F9FAFB; /* Gray 50 */
+      --brand-bg: #111827; /* Gray 900 */
+      --brand-surface: #1F2937; /* Gray 800 */
+      --brand-yellow: #FBBF24; /* Amber 400 */
+      --brand-success: #10B981; /* Emerald 500 */
+      --brand-danger: #EF4444; /* Red 500 */
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--brand-bg);
+    }
+
+    /* Animations */
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in {
+      animation: fade-in 0.5s ease-out forwards;
+    }
+    
+    @keyframes slide-up {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+        animation: slide-up 0.5s ease-out forwards;
+        opacity: 0; /* Start hidden */
+    }
+
+    /* Custom scrollbar for better aesthetics */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: var(--brand-bg);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--brand-secondary);
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+
+    /* Custom focus-visible ring to match theme */
+    *:focus-visible {
+      outline: 2px solid var(--brand-primary) !important;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
+  <script>
+    // Tailwind config to use custom variables
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-primary': 'var(--brand-primary)',
+            'brand-secondary': 'var(--brand-secondary)',
+            'brand-text': 'var(--brand-text)',
+            'brand-bg': 'var(--brand-bg)',
+            'brand-surface': 'var(--brand-surface)',
+            'brand-yellow': 'var(--brand-yellow)',
+            'brand-success': 'var(--brand-success)',
+            'brand-danger': 'var(--brand-danger)',
+          },
+          fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+          },
+          animation: {
+              'spin-slow': 'spin 3s linear infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+      "react": "https://aistudiocdn.com/react@^19.2.0",
+      "react/": "https://aistudiocdn.com/react@^19.2.0/",
+      "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0"
+    }
+  }
+  </script>
+
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
